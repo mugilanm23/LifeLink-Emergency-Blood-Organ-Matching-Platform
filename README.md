@@ -1,16 +1,91 @@
-# React + Vite
+🩸 LifeLink Network – Emergency Blood & Organ Matching Platform
+📌 Overview
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+LifeLink Network is a real-time healthcare coordination platform that connects hospitals, blood donors, and patients during medical emergencies. It intelligently matches donors based on blood group compatibility, location, availability, and urgency to ensure fast response in critical situations.
 
-Currently, two official plugins are available:
+🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🔐 User Authentication (Login/Register with JWT)
+🏥 Hospital dashboard to create emergency blood requests
+🧑 Donor dashboard with availability control
+🧠 Intelligent donor matching system (blood group + location + availability)
+⚡ Real-time notifications using Socket.IO
+📊 Request tracking and match history
+👥 Role-based access control (Donor / Hospital / Admin)
+📡 Live status updates without page refresh
 
-## React Compiler
+🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Frontend: React (Vite), CSS
+Backend: Node.js, Express.js
+Database: MySQL
+Real-time: Socket.IO
+Auth: JWT, bcrypt
 
-## Expanding the ESLint configuration
+⚙️ Installation & Setup
+1. Clone the repository
+git clone https://github.com/your-username/lifelink-network.git
+2. Navigate to project folder
+cd lifelink-network
+3. Install dependencies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Frontend:
+
+cd client
+npm install
+
+Backend:
+
+cd server
+npm install
+4. Create .env file (Backend)
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=lifelink
+
+JWT_SECRET=your_secret_key
+PORT=5000
+5. Run the project
+
+Backend:
+
+npm start
+
+Frontend:
+
+npm run dev
+📊 Project Workflow
+
+Hospital creates emergency request
+⬇
+Backend runs matching engine
+⬇
+System filters donors (blood group + city + availability)
+⬇
+Real-time notification sent via Socket.IO
+⬇
+Donor accepts/rejects request
+⬇
+Hospital gets live status update
+
+🔐 Security Measures
+JWT authentication for secure login
+Password hashing using bcrypt
+Role-based access control
+Environment variables for sensitive data (.env)
+Protected API routes
+🚧 Challenges Faced
+Designing real-time donor matching system
+Handling Socket.IO event synchronization
+Managing role-based dashboards
+Ensuring fast response during emergency requests
+✅ Future Improvements
+Add GPS-based donor location tracking
+AI-based donor prioritization scoring
+Mobile app version (React Native)
+SMS + WhatsApp notifications
+Advanced analytics dashboard
+👨‍💻 Author
+
+Mugilan
